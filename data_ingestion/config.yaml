@@ -1,0 +1,53 @@
+# Data Ingestion Configuration
+
+# Default stock symbols
+default_symbols:
+  - AAPL
+  - GOOGL
+  - MSFT
+  - AMZN
+  - TSLA
+  - META
+  - NVDA
+  - JPM
+  - V
+  - WMT
+
+# Date range
+start_date: "2019-01-01"
+end_date: "2024-12-31"
+
+# Data interval (1d, 1h, 5m, etc.)
+interval: "1d"
+
+# API Configuration
+alpha_vantage:
+  api_key: ${ALPHA_VANTAGE_API_KEY}
+  rate_limit: 5  # calls per minute
+  outputsize: "full"
+
+# Kafka Configuration
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topic: "stock_prices"
+  consumer_group: "stock_analysis_group"
+
+# HDFS Configuration
+hdfs:
+  namenode: "localhost"
+  port: 9000
+  user: "hadoop"
+  base_path: "/user/stocks/raw"
+
+# Data Quality Checks
+validation:
+  check_missing: true
+  check_duplicates: true
+  check_outliers: true
+  min_records: 100
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/data_ingestion.log"
+  max_size: "500MB"

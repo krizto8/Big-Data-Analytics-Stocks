@@ -1,0 +1,30 @@
+# Data Processing with PySpark Dockerfile
+FROM apache/spark:3.5.0
+
+USER root
+
+# Install Python packages
+RUN pip install --no-cache-dir \
+    pandas \
+    numpy \
+    pyarrow \
+    loguru \
+    python-dotenv
+
+# Copy processing scripts
+COPY data_processing/ /opt/spark/jobs/
+COPY data/ /opt/spark/data/
+
+# Create directories
+RUN mkdir -p /opt/spark/logs
+
+# Set working directory
+WORKDIR /opt/spark
+
+# Environment variables
+ENV PYTHONUNBUFFERED=1
+ENV SPARK_HOME=/opt/spark
+ENV HOME=/opt/spark
+
+# Stay as root to avoid permission issues
+# USER 1001

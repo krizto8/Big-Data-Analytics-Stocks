@@ -1,0 +1,44 @@
+# Data Ingestion Service Dockerfile
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
+COPY requirements.txt .
+
+# Install Python dependencies (data ingestion specific)
+RUN pip install --no-cache-dir \
+    yfinance \
+    kafka-python \
+    confluent-kafka \
+    hdfs \
+    pandas \
+    numpy \
+    pyarrow \
+    fastparquet \
+    loguru \
+    python-dotenv \
+    PyYAML \
+    schedule \
+    tqdm \
+    requests
+
+# Copy application code
+COPY data_ingestion/ /app/data_ingestion/
+COPY data/ /app/data/
+
+# Create directories
+RUN mkdir -p /app/logs /app/data/raw
+
+# Environment variables
+ENV PYTHONUNBUFFERED=1
+
+# Default command (can be overridden)
+CMD ["python", "-u", "data_ingestion/fetch_historical.py", "--symbols", "AAPL,GOOGL,MSFT,AMZN,TSLA", "--output-format", "parquet"]

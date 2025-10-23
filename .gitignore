@@ -1,0 +1,104 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment Variables
+.env
+.env.local
+
+# Data Files
+data/raw/*
+data/processed/*
+data/cache/*
+*.csv
+*.parquet
+*.h5
+*.pkl
+*.joblib
+!data/.gitkeep
+
+# Model Files
+models/saved/*
+models/checkpoints/*
+!models/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# HDFS
+hadoop-data/
+hdfs-data/
+
+# Kafka
+kafka-logs/
+zookeeper-data/
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+frontend/build/
+frontend/dist/
+
+# Docker
+.dockerignore
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Temporary Files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# OS Files
+Thumbs.db
+.DS_Store
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
